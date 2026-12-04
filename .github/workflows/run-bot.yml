@@ -19,10 +19,14 @@ jobs:
       - name: Install dependencies
         run: |
           pip install playwright
-          # Install Chromium browser for Playwright
           npx playwright install chromium
-          # Install system dependencies required by Chromium
           npx playwright install-deps chromium
       
       - name: Run bot
         run: python main.py
+      
+      - name: Upload screenshots (if failed)
+        uses: actions/upload-artifact@v3
+        with:
+          name: error-screenshots
+          path: error_*.png
