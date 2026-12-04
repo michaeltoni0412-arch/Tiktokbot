@@ -1,0 +1,28 @@
+name: Run TikTok Bot
+
+on:
+  schedule:
+    - cron: '0 9 * * *'  # Runs every day at 9:00 AM UTC
+  workflow_dispatch:     # Manual trigger
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      
+      - name: Install dependencies
+        run: |
+          pip install playwright
+          # Install Chromium browser for Playwright
+          npx playwright install chromium
+          # Install system dependencies required by Chromium
+          npx playwright install-deps chromium
+      
+      - name: Run bot
+        run: python main.py
